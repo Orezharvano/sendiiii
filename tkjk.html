@@ -1,0 +1,1871 @@
+<!DOCTYPE html>
+<html lang="id" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XII TKJ 1 — Arsip & Direktori Kelas</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: JetBrains Mono & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    }
+                }
+            }
+        };
+    </script>
+
+    <script>
+        (function() {
+            try {
+                const savedTheme = localStorage.getItem('tkj_portal_theme_v3');
+                if (savedTheme === 'light') {
+                    document.documentElement.classList.remove('dark');
+                } else {
+                    document.documentElement.classList.add('dark');
+                }
+            } catch (err) {
+                document.documentElement.classList.add('dark');
+            }
+        })();
+    </script>
+
+    <style>
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-up {
+            animation: fadeUp 0.28s ease-out forwards;
+        }
+        .blueprint-bg {
+            background-image: radial-gradient(rgba(148, 163, 184, 0.22) 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+        .dark .blueprint-bg {
+            background-image: radial-gradient(rgba(56, 189, 248, 0.11) 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+        ::-webkit-scrollbar {
+            width: 7px;
+            height: 7px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        .dark ::-webkit-scrollbar-thumb {
+            background: #334155;
+        }
+    </style>
+</head>
+<body class="bg-stone-100 dark:bg-zinc-950 blueprint-bg text-zinc-900 dark:text-zinc-100 antialiased selection:bg-sky-500 selection:text-white transition-colors duration-200 min-h-screen flex flex-col">
+
+    <!-- Toast Notification Container -->
+    <div id="toastContainer" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none max-w-sm"></div>
+
+    <!-- 1. TOP NAVIGATION BAR (Clean Technical Workstation Style) -->
+    <header class="sticky top-0 z-40 bg-white/95 dark:bg-zinc-950/95 backdrop-blur-md border-b border-zinc-200 dark:border-zinc-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16 sm:h-18 gap-3">
+                
+                <!-- Brand / Logo Kelas -->
+                <div onclick="openLogoModal()" role="button" tabindex="0" class="flex items-center gap-3 group cursor-pointer min-w-0">
+                    <div id="classLogoContainer" class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-zinc-900 dark:bg-zinc-800 text-sky-400 flex items-center justify-center border border-zinc-300 dark:border-zinc-700 overflow-hidden shrink-0 group-hover:border-sky-500 transition-colors">
+                        <i class="fas fa-network-wired text-base sm:text-lg"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-2">
+                            <span id="headerClassName" class="font-bold text-sm sm:text-base text-zinc-900 dark:text-white truncate">XII TKJ 1</span>
+                            <span id="headerSubnetBadge" class="hidden sm:inline-block font-mono text-[10px] px-2 py-0.5 rounded bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/20">192.168.10.0/24</span>
+                            <span class="edit-badge hidden font-mono text-[10px] px-1.5 py-0.5 rounded bg-amber-500 text-zinc-950 font-bold">EDIT</span>
+                        </div>
+                        <p id="headerClassSlogan" class="text-[11px] text-zinc-500 dark:text-zinc-400 truncate">SMK Teknik Komputer & Jaringan • Angkatan 2026</p>
+                    </div>
+                </div>
+
+                <!-- Navigasi & Kontrol -->
+                <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                    <nav class="hidden lg:flex items-center gap-1 text-xs font-semibold text-zinc-600 dark:text-zinc-400 mr-2">
+                        <a href="#anggota" class="px-3 py-1.5 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800 hover:text-zinc-900 dark:hover:text-white transition-colors">Anggota</a>
+                        <a href="#galeri-momen" class="px-3 py-1.5 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800 hover:text-zinc-900 dark:hover:text-white transition-colors">Dokumentasi</a>
+                        <a href="#absensi-kamera" class="px-3 py-1.5 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800 hover:text-zinc-900 dark:hover:text-white transition-colors">Absensi</a>
+                        <a href="#jadwal" class="px-3 py-1.5 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800 hover:text-zinc-900 dark:hover:text-white transition-colors">Jadwal</a>
+                    </nav>
+
+                    <button type="button" onclick="openCameraAttendanceModal()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-sky-600 hover:bg-sky-500 text-white transition-colors">
+                        <i class="fas fa-camera"></i>
+                        <span class="hidden sm:inline">Absen</span>
+                    </button>
+
+                    <button type="button" id="toggleEditBtn" onclick="toggleEditMode()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-zinc-100 dark:bg-zinc-800 text-zinc-800 dark:text-zinc-200 border border-zinc-200 dark:border-zinc-700 hover:border-sky-500 transition-colors">
+                        <i class="fas fa-pen-to-square"></i>
+                        <span id="editBtnText" class="hidden sm:inline">Mode Edit</span>
+                    </button>
+
+                    <button type="button" onclick="toggleTheme()" title="Ganti Mode Gelap / Terang" class="w-9 h-9 rounded-xl bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 flex items-center justify-center hover:border-sky-500 transition-colors">
+                        <i id="themeIcon" class="fas fa-sun text-amber-400 text-sm"></i>
+                    </button>
+
+                    <button type="button" onclick="openResetModal()" title="Reset Data ke Awal" class="w-9 h-9 rounded-xl bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 flex items-center justify-center text-zinc-500 hover:text-rose-500 hover:border-rose-500 transition-colors">
+                        <i class="fas fa-rotate-left text-xs"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Banner Mode Edit -->
+    <div id="editModeBanner" class="hidden bg-amber-500/15 border-b border-amber-500/30 text-amber-800 dark:text-amber-300 px-4 py-2 text-xs text-center font-medium">
+        <i class="fas fa-wrench mr-1.5"></i>
+        <strong>Mode Edit Aktif:</strong> Anda dapat mengubah logo kelas, mengedit/menghapus kartu anggota, menghapus dokumentasi, dan mengubah jadwal.
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-12">
+
+        <!-- 2. HERO: FOTO BERSAMA SATU KELAS & PAPAN INFO -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+            <!-- Kolom Kiri (8 cols): Bingkai Foto Satu Kelas -->
+            <div class="lg:col-span-8 bg-white dark:bg-zinc-900 rounded-2xl border border-zinc-200 dark:border-zinc-800 overflow-hidden shadow-sm flex flex-col">
+                <div class="px-4 py-2.5 bg-zinc-50 dark:bg-zinc-950 border-b border-zinc-200 dark:border-zinc-800 flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2 min-w-0">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 shrink-0"></span>
+                        <span id="terminalPathText" class="font-mono text-xs text-zinc-600 dark:text-zinc-400 truncate">arsip/xii-tkj-1/foto-satu-kelas.jpg</span>
+                    </div>
+                    <button type="button" onclick="openClassPhotoModal()" class="inline-flex items-center gap-1.5 text-xs font-semibold text-sky-600 dark:text-sky-400 hover:underline shrink-0">
+                        <i class="fas fa-camera"></i>
+                        <span>Ganti Foto</span>
+                    </button>
+                </div>
+
+                <div class="relative flex-1 min-h-[260px] sm:min-h-[360px] bg-zinc-950 overflow-hidden group">
+                    <img id="classPhotoImg"
+                         src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1400&q=80"
+                         alt="Foto Satu Kelas"
+                         onerror="this.onerror=null; this.src='https://placehold.co/1200x650/18181b/38bdf8?text=FOTO+SATU+KELAS+XII+TKJ+1';"
+                         onclick="openClassPhotoLightbox()"
+                         class="w-full h-full object-cover cursor-zoom-in transition-transform duration-500 group-hover:scale-[1.01]">
+                    
+                    <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent p-4 sm:p-6 flex items-end justify-between gap-4 pointer-events-none">
+                        <div class="text-white">
+                            <p id="classPhotoCaption" class="font-bold text-base sm:text-xl leading-snug">
+                                Foto Bersama Satu Kelas — Praktikum & Kebersamaan XII TKJ 1
+                            </p>
+                            <p id="heroSubtitle" class="text-xs sm:text-sm text-zinc-300 mt-1 line-clamp-1">
+                                Kebersamaan dari lab komputer, crimping kabel UTP, hingga sidang UKK.
+                            </p>
+                        </div>
+                        <span class="hidden sm:inline-flex items-center gap-1.5 text-xs font-mono text-zinc-200 bg-black/60 border border-white/15 px-2.5 py-1.5 rounded-lg shrink-0">
+                            <i class="fas fa-expand"></i> Perbesar
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kolom Kanan (4 cols): Info Ringkas Kelas & Papan Pengumuman -->
+            <div class="lg:col-span-4 flex flex-col gap-6">
+                <!-- Kartu Statistik Ringkas -->
+                <div class="bg-white dark:bg-zinc-900 rounded-2xl border border-zinc-200 dark:border-zinc-800 p-5 shadow-sm">
+                    <div class="flex items-center justify-between mb-4">
+                        <h2 id="heroTitle" class="font-bold text-lg text-zinc-900 dark:text-white">XII TKJ 1</h2>
+                        <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">LAB AKTIF</span>
+                    </div>
+                    <div class="grid grid-cols-3 gap-2 text-center">
+                        <div class="p-3 rounded-xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200/70 dark:border-zinc-800">
+                            <p id="statTotalMembers" class="font-mono text-xl font-bold text-zinc-900 dark:text-white">0</p>
+                            <p class="text-[11px] text-zinc-500 mt-0.5">Anggota</p>
+                        </div>
+                        <div class="p-3 rounded-xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200/70 dark:border-zinc-800">
+                            <p id="statCoreTeam" class="font-mono text-xl font-bold text-sky-600 dark:text-sky-400">0</p>
+                            <p class="text-[11px] text-zinc-500 mt-0.5">Pengurus</p>
+                        </div>
+                        <div class="p-3 rounded-xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200/70 dark:border-zinc-800">
+                            <p id="statPresentToday" class="font-mono text-xl font-bold text-emerald-600 dark:text-emerald-400">0</p>
+                            <p class="text-[11px] text-zinc-500 mt-0.5">Hadir</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Papan Pengumuman / Info Penting Kelas (Fitur Baru) -->
+                <div class="flex-1 bg-white dark:bg-zinc-900 rounded-2xl border border-zinc-200 dark:border-zinc-800 p-5 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between pb-3 mb-3 border-b border-zinc-100 dark:border-zinc-800">
+                            <h3 class="font-bold text-sm text-zinc-900 dark:text-white flex items-center gap-2">
+                                <i class="fas fa-thumbtack text-amber-500"></i>
+                                <span>Papan Info & Agenda Kelas</span>
+                            </h3>
+                            <button type="button" onclick="openAnnouncementModal()" class="text-xs font-semibold text-sky-600 dark:text-sky-400 hover:underline">
+                                + Tambah Info
+                            </button>
+                        </div>
+                        <div id="announcementsList" class="space-y-2.5 max-h-[210px] overflow-y-auto pr-1">
+                            <!-- Dirender via JS -->
+                        </div>
+                    </div>
+                    <p class="text-[11px] text-zinc-400 mt-3 pt-2 border-t border-zinc-100 dark:border-zinc-800 font-mono">
+                        *Klik tanda centang untuk menandai agenda selesai.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. GALERI FOTO ANGGOTA KELAS (FOTO SENDIRI-SENDIRI) -->
+        <section id="anggota" class="scroll-mt-20 space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                <div>
+                    <h2 class="text-2xl font-bold text-zinc-900 dark:text-white tracking-tight">Anggota Kelas</h2>
+                    <p class="text-sm text-zinc-500 dark:text-zinc-400 mt-0.5">Foto profil individu wali kelas, pengurus inti, dan seluruh siswa.</p>
+                </div>
+                <button type="button" onclick="openMemberModal()" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-zinc-900 dark:bg-white text-white dark:text-zinc-950 hover:opacity-90 transition-opacity shrink-0">
+                    <i class="fas fa-user-plus"></i>
+                    <span>Tambah Anggota</span>
+                </button>
+            </div>
+
+            <!-- Filter & Pencarian -->
+            <div class="flex flex-col md:flex-row gap-3 justify-between items-stretch md:items-center">
+                <div class="relative flex-1 max-w-md">
+                    <i class="fas fa-search absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-400 text-xs"></i>
+                    <input type="text" id="searchInput" oninput="renderMembers()" placeholder="Cari nama, jabatan, atau IP lokal..." class="w-full pl-9 pr-4 py-2.5 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-sm text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 focus:outline-none focus:border-sky-500 transition-colors">
+                </div>
+
+                <div class="flex items-center gap-1.5 bg-white dark:bg-zinc-900 p-1 rounded-xl border border-zinc-200 dark:border-zinc-800 overflow-x-auto">
+                    <button type="button" onclick="setFilter('all')" id="filter-all" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-zinc-900 dark:bg-zinc-800 text-white transition-colors whitespace-nowrap">Semua</button>
+                    <button type="button" onclick="setFilter('wali')" id="filter-wali" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors whitespace-nowrap">Wali Kelas</button>
+                    <button type="button" onclick="setFilter('pengurus')" id="filter-pengurus" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors whitespace-nowrap">Pengurus</button>
+                    <button type="button" onclick="setFilter('anggota')" id="filter-anggota" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors whitespace-nowrap">Siswa</button>
+                </div>
+            </div>
+
+            <!-- Grid Kartu Anggota -->
+            <div id="membersGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <!-- Dirender via JS -->
+            </div>
+
+            <div id="emptyState" class="hidden text-center py-14 bg-white dark:bg-zinc-900 rounded-2xl border border-zinc-200 dark:border-zinc-800">
+                <p class="font-semibold text-zinc-700 dark:text-zinc-300">Data siswa tidak ditemukan</p>
+                <p class="text-xs text-zinc-500 mt-1">Coba kata kunci pencarian lain atau reset filter.</p>
+            </div>
+        </section>
+
+        <!-- 4. DOKUMENTASI KEGIATAN & PRAKTIKUM LAB (FITUR BARU) -->
+        <section id="galeri-momen" class="scroll-mt-20 space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                <div>
+                    <h2 class="text-2xl font-bold text-zinc-900 dark:text-white tracking-tight">Dokumentasi Praktikum & Momen</h2>
+                    <p class="text-sm text-zinc-500 dark:text-zinc-400 mt-0.5">Arsip foto kegiatan lab jaringan, lomba LKS, classmeeting, dan acara kelas.</p>
+                </div>
+                <button type="button" onclick="openMomentModal()" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-800 dark:text-zinc-200 hover:border-sky-500 transition-colors shrink-0">
+                    <i class="fas fa-plus text-sky-500"></i>
+                    <span>Tambah Dokumentasi</span>
+                </button>
+            </div>
+
+            <div id="momentsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                <!-- Dirender via JS -->
+            </div>
+        </section>
+
+        <!-- 5. LOGIN & REKAP ABSENSI KAMERA -->
+        <section id="absensi-kamera" class="scroll-mt-20">
+            <div class="bg-white dark:bg-zinc-900 rounded-2xl border border-zinc-200 dark:border-zinc-800 p-6 shadow-sm space-y-6">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-zinc-100 dark:border-zinc-800">
+                    <div>
+                        <div class="flex items-center gap-2.5">
+                            <h2 class="text-xl sm:text-2xl font-bold text-zinc-900 dark:text-white">Absensi Kamera Harian</h2>
+                            <span id="liveSyncBadge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                                <span id="liveSyncText">Database • Menghubungkan...</span>
+                            </span>
+                        </div>
+                        <p id="attendanceDateLabel" class="text-xs font-mono text-zinc-500 dark:text-zinc-400 mt-1">Tanggal: -</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button type="button" onclick="openCameraAttendanceModal()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs sm:text-sm font-semibold transition-colors">
+                            <i class="fas fa-camera"></i>
+                            <span>Mulai Absen Kamera</span>
+                        </button>
+                        <button type="button" onclick="exportAttendanceCSV()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 text-zinc-800 dark:text-zinc-200 text-xs sm:text-sm font-semibold transition-colors">
+                            <i class="fas fa-download"></i>
+                            <span>Ekspor CSV</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Statistik Kehadiran -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 font-mono">
+                    <div class="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/20">
+                        <p class="text-[11px] text-emerald-700 dark:text-emerald-400">HADIR</p>
+                        <p id="absenCountHadir" class="text-2xl font-bold text-emerald-600 dark:text-emerald-400 mt-0.5">0</p>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/20">
+                        <p class="text-[11px] text-amber-700 dark:text-amber-400">IZIN</p>
+                        <p id="absenCountIzin" class="text-2xl font-bold text-amber-600 dark:text-amber-400 mt-0.5">0</p>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/20">
+                        <p class="text-[11px] text-rose-700 dark:text-rose-400">SAKIT</p>
+                        <p id="absenCountSakit" class="text-2xl font-bold text-rose-600 dark:text-rose-400 mt-0.5">0</p>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-zinc-100 dark:bg-zinc-800/80 border border-zinc-200 dark:border-zinc-700">
+                        <p class="text-[11px] text-zinc-500 dark:text-zinc-400">BELUM ABSEN</p>
+                        <p id="absenCountBelum" class="text-2xl font-bold text-zinc-800 dark:text-zinc-200 mt-0.5">0</p>
+                    </div>
+                </div>
+
+                <!-- Filter Tabel Absensi -->
+                <div class="flex flex-col sm:flex-row gap-3 justify-between items-stretch sm:items-center">
+                    <div class="flex items-center gap-1 bg-zinc-100 dark:bg-zinc-800 p-1 rounded-xl w-fit">
+                        <button type="button" onclick="setAttendanceFilter('all')" id="att-filter-all" class="att-filter-btn px-3 py-1 rounded-lg text-xs font-semibold bg-white dark:bg-zinc-700 text-zinc-900 dark:text-white shadow-sm">Semua</button>
+                        <button type="button" onclick="setAttendanceFilter('hadir')" id="att-filter-hadir" class="att-filter-btn px-3 py-1 rounded-lg text-xs font-semibold text-zinc-500 dark:text-zinc-400">Hadir</button>
+                        <button type="button" onclick="setAttendanceFilter('izin')" id="att-filter-izin" class="att-filter-btn px-3 py-1 rounded-lg text-xs font-semibold text-zinc-500 dark:text-zinc-400">Izin</button>
+                        <button type="button" onclick="setAttendanceFilter('sakit')" id="att-filter-sakit" class="att-filter-btn px-3 py-1 rounded-lg text-xs font-semibold text-zinc-500 dark:text-zinc-400">Sakit</button>
+                    </div>
+                    <input type="text" id="attendanceSearchInput" oninput="renderAttendanceLog()" placeholder="Cari log siswa..." class="px-3.5 py-2 rounded-xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 text-xs sm:text-sm text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-sky-500 sm:w-64">
+                </div>
+
+                <!-- Tabel Log -->
+                <div class="overflow-x-auto rounded-xl border border-zinc-200 dark:border-zinc-800">
+                    <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                        <thead>
+                            <tr class="bg-zinc-50 dark:bg-zinc-950 text-zinc-500 dark:text-zinc-400 font-mono text-[11px] uppercase border-b border-zinc-200 dark:border-zinc-800">
+                                <th class="py-3 px-4">Bukti Foto</th>
+                                <th class="py-3 px-4">Nama Siswa</th>
+                                <th class="py-3 px-4">NIS</th>
+                                <th class="py-3 px-4">IP Host</th>
+                                <th class="py-3 px-4">Status</th>
+                                <th class="py-3 px-4">Waktu</th>
+                                <th class="py-3 px-4 text-right">Hapus</th>
+                            </tr>
+                        </thead>
+                        <tbody id="attendanceTableBody" class="divide-y divide-zinc-100 dark:divide-zinc-800">
+                            <!-- Dirender via JS -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <div id="attendanceEmptyState" class="hidden text-center py-8 text-zinc-500 text-xs font-mono">
+                    Belum ada data absensi hari ini. Klik tombol <strong>Mulai Absen Kamera</strong> untuk mencatat kehadiran.
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. JADWAL PELAJARAN TKJ & PIKET LAB -->
+        <section id="jadwal" class="scroll-mt-20 space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                <div>
+                    <h2 class="text-2xl font-bold text-zinc-900 dark:text-white tracking-tight">Jadwal Pelajaran & Piket Lab</h2>
+                    <p class="text-sm text-zinc-500 dark:text-zinc-400 mt-0.5">Jadwal mata pelajaran produktif TKJ serta pembagian piket kebersihan laboratorium.</p>
+                </div>
+                <div class="inline-flex bg-white dark:bg-zinc-900 p-1 rounded-xl border border-zinc-200 dark:border-zinc-800 w-fit">
+                    <button type="button" onclick="switchScheduleTab('pelajaran')" id="tab-pelajaran" class="px-4 py-2 rounded-lg text-xs font-semibold bg-zinc-900 dark:bg-zinc-800 text-white transition-colors">
+                        Mata Pelajaran
+                    </button>
+                    <button type="button" onclick="switchScheduleTab('piket')" id="tab-piket" class="px-4 py-2 rounded-lg text-xs font-semibold text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors">
+                        Piket Lab
+                    </button>
+                </div>
+            </div>
+
+            <div id="content-pelajaran" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4 animate-fade-up"></div>
+            <div id="content-piket" class="hidden grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 animate-fade-up"></div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-white dark:bg-zinc-950 border-t border-zinc-200 dark:border-zinc-800 mt-16 py-6">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-zinc-500 dark:text-zinc-400">
+            <div class="flex items-center gap-2 font-medium text-zinc-700 dark:text-zinc-300">
+                <i class="fas fa-ethernet text-sky-500"></i>
+                <span id="footerClassName">XII TKJ 1 — Network Engineering</span>
+            </div>
+            <p class="font-mono text-[11px]">Data tersinkronisasi otomatis dengan database cloud real-time.</p>
+        </div>
+    </footer>
+
+    <!-- ========================================== -->
+    <!-- JAVASCRIPT & DATABASE CLOUD REAL-TIME      -->
+    <!-- ========================================== -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc, deleteDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        const THEME_KEY = 'tkj_portal_theme_v3';
+
+        const defaultData = {
+            classInfo: {
+                name: 'XII TKJ 1',
+                subnet: '192.168.10.0/24',
+                slogan: 'SMK Teknik Komputer & Jaringan • Angkatan 2026',
+                heroSubtitle: 'Kebersamaan dari lab komputer, crimping kabel UTP, hingga sidang UKK.',
+                logoType: 'icon',
+                logoIcon: 'fa-network-wired',
+                logoImage: ''
+            },
+            classPhoto: {
+                url: 'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1400&q=80',
+                caption: 'Foto Bersama Satu Kelas — Praktikum & Kebersamaan XII TKJ 1'
+            },
+            announcements: [
+                { id: 'ann-1', text: 'Persiapan alat crimping & kabel UTP Cat6 untuk praktik VLAN', meta: 'Lab TKJ 1 • Senin', done: false },
+                { id: 'ann-2', text: 'Pengumpulan laporan konfigurasi Debian Web Server', meta: 'ASJ • Kamis', done: false },
+                { id: 'ann-3', text: 'Iuran kas mingguan kelas ke bendahara', meta: 'Kas Kelas', done: true }
+            ],
+            moments: [
+                {
+                    id: 'mom-1',
+                    title: 'Praktikum Konfigurasi Mikrotik & VLAN',
+                    tag: 'Lab Jaringan • Semester Ganjil',
+                    photo: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=900&q=80'
+                },
+                {
+                    id: 'mom-2',
+                    title: 'Troubleshooting Rack Server & Switch',
+                    tag: 'Tim Teknis Kelas',
+                    photo: 'https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=900&q=80'
+                },
+                {
+                    id: 'mom-3',
+                    title: 'Kerja Kelompok & Persiapan UKK',
+                    tag: 'Ruang Praktik TKJ',
+                    photo: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=900&q=80'
+                }
+            ],
+            members: [
+                {
+                    id: 'm-1',
+                    name: 'Bapak Hendrawan, S.Kom.',
+                    role: 'Wali Kelas & Kepala Lab',
+                    category: 'wali',
+                    ip: '192.168.10.1',
+                    nis: 'TKJ-001',
+                    photo: 'https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=600&q=80',
+                    quote: 'Topologi jaringan yang rapi mencerminkan cara berpikir yang terstruktur.',
+                    ig: 'hendrawan.net'
+                },
+                {
+                    id: 'm-2',
+                    name: 'Rafi Akbar',
+                    role: 'Ketua Kelas',
+                    category: 'pengurus',
+                    ip: '192.168.10.11',
+                    nis: '241001',
+                    photo: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80',
+                    quote: 'Ping 0% packet loss dan kekompakan kelas tetap nomor satu.',
+                    ig: 'rafiakbar.tkj'
+                },
+                {
+                    id: 'm-3',
+                    name: 'Nadia Kusuma',
+                    role: 'Wakil Ketua',
+                    category: 'pengurus',
+                    ip: '192.168.10.12',
+                    nis: '241002',
+                    photo: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=600&q=80',
+                    quote: 'Konfigurasi router boleh rumit, asal tim tetap kompak.',
+                    ig: 'nadiakusuma_'
+                },
+                {
+                    id: 'm-4',
+                    name: 'Citra Maharani',
+                    role: 'Sekretaris',
+                    category: 'pengurus',
+                    ip: '192.168.10.13',
+                    nis: '241003',
+                    photo: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=600&q=80',
+                    quote: 'Catatan praktikum dan arsip kelas harus selalu rapi.',
+                    ig: 'citramhrn'
+                },
+                {
+                    id: 'm-5',
+                    name: 'Fajar Nugroho',
+                    role: 'Bendahara',
+                    category: 'pengurus',
+                    ip: '192.168.10.14',
+                    nis: '241004',
+                    photo: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=600&q=80',
+                    quote: 'Kas kelas aman, stok konektor RJ45 pun terkendali.',
+                    ig: 'fajarnugroho.id'
+                },
+                {
+                    id: 'm-6',
+                    name: 'Alya Rahmawati',
+                    role: 'Siswa • Linux & Keamanan',
+                    category: 'anggota',
+                    ip: '192.168.10.21',
+                    nis: '241005',
+                    photo: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80',
+                    quote: 'Suka ngoprek server Debian dan konfigurasi firewall.',
+                    ig: 'alyarahma.sec'
+                },
+                {
+                    id: 'm-7',
+                    name: 'Bagas Pratama',
+                    role: 'Siswa • Fiber Optic',
+                    category: 'anggota',
+                    ip: '192.168.10.22',
+                    nis: '241006',
+                    photo: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=600&q=80',
+                    quote: 'Urutan warna kabel straight & cross jangan sampai tertukar!',
+                    ig: 'bagasprtma_'
+                },
+                {
+                    id: 'm-8',
+                    name: 'Dina Safitri',
+                    role: 'Siswa • Cloud & VM Lab',
+                    category: 'anggota',
+                    ip: '192.168.10.23',
+                    nis: '241007',
+                    photo: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=600&q=80',
+                    quote: 'Eksperimen Proxmox, DNS, dan web server bareng teman sekelas.',
+                    ig: 'dinasafitri.net'
+                }
+            ],
+            schedules: {
+                pelajaran: [
+                    {
+                        day: 'Senin',
+                        timeRange: '07:00 - 15:00',
+                        items: [
+                            { subject: 'Upacara & Briefing Lab', time: '07:00' },
+                            { subject: 'Admin. Infrastruktur Jaringan (AIJ)', time: '08:00' },
+                            { subject: 'Mikrotik Routing & VLAN', time: '10:30' },
+                            { subject: 'Bahasa Inggris', time: '13:30' }
+                        ]
+                    },
+                    {
+                        day: 'Selasa',
+                        timeRange: '07:00 - 15:00',
+                        items: [
+                            { subject: 'Admin. Sistem Jaringan (ASJ)', time: '07:00' },
+                            { subject: 'Linux Debian & Web Server', time: '09:30' },
+                            { subject: 'Matematika', time: '12:30' }
+                        ]
+                    },
+                    {
+                        day: 'Rabu',
+                        timeRange: '07:00 - 15:00',
+                        items: [
+                            { subject: 'Teknologi Layanan Jaringan (TLJ)', time: '07:00' },
+                            { subject: 'Konfigurasi VoIP & SIP', time: '09:30' },
+                            { subject: 'Pendidikan Pancasila', time: '13:00' }
+                        ]
+                    },
+                    {
+                        day: 'Kamis',
+                        timeRange: '07:00 - 15:00',
+                        items: [
+                            { subject: 'Keamanan Jaringan', time: '07:00' },
+                            { subject: 'Praktikum Fiber Optic', time: '10:00' },
+                            { subject: 'Produk Kreatif & Kewirausahaan', time: '13:00' }
+                        ]
+                    },
+                    {
+                        day: 'Jumat',
+                        timeRange: '07:00 - 11:30',
+                        items: [
+                            { subject: 'Troubleshooting Jaringan', time: '07:00' },
+                            { subject: 'Bahasa Indonesia', time: '09:30' },
+                            { subject: 'Perawatan Perangkat Lab', time: '10:45' }
+                        ]
+                    }
+                ],
+                piket: [
+                    { day: 'Senin', code: 'LAB-1', members: ['Rafi Akbar', 'Dina Safitri', 'Rapikan meja & rack switch'] },
+                    { day: 'Selasa', code: 'LAB-2', members: ['Nadia Kusuma', 'Fajar Nugroho', 'Gulung kabel patchcord'] },
+                    { day: 'Rabu', code: 'LAB-3', members: ['Alya Rahmawati', 'Citra Maharani', 'Bersihkan PC client'] },
+                    { day: 'Kamis', code: 'LAB-4', members: ['Bagas Pratama', 'Tim Piket Kamis', 'Cek inventaris LAN tester'] },
+                    { day: 'Jumat', code: 'SEMUA', members: ['Seluruh Siswa', 'Matikan PC & AC Lab', 'Kunci pintu ruang praktik'] }
+                ]
+            }
+        };
+
+        let appData = cloneDefaultData();
+        let attendanceStore = { dateKey: getTodayDateKey(), records: [] };
+        let attendanceFilter = 'all';
+        let cameraStream = null;
+        let capturedSnapshotDataUrl = '';
+        let isEditMode = false;
+        let currentFilter = 'all';
+        let tempLogoType = 'icon';
+        let tempLogoIcon = 'fa-network-wired';
+        let uploadedImageTemp = {};
+
+        // Cloud Database State
+        let db = null;
+        let auth = null;
+        let currentUser = null;
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+
+        function cloneDefaultData() {
+            return JSON.parse(JSON.stringify(defaultData));
+        }
+
+        function getTodayDateKey() {
+            const now = new Date();
+            return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+        }
+
+        function formatIndonesianDate(dateKey) {
+            try {
+                const [y, m, d] = dateKey.split('-').map(Number);
+                return new Date(y, (m || 1) - 1, d || 1).toLocaleDateString('id-ID', {
+                    weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
+                });
+            } catch (e) {
+                return dateKey;
+            }
+        }
+
+        function escapeHtml(str) {
+            if (typeof str !== 'string') return '';
+            return str
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        async function initDatabase() {
+            const syncText = document.getElementById('liveSyncText');
+            try {
+                if (typeof __firebase_config === 'undefined') {
+                    if (syncText) syncText.textContent = 'Mode Sesi Lokal';
+                    return;
+                }
+                const firebaseConfig = JSON.parse(__firebase_config);
+                const app = initializeApp(firebaseConfig);
+                auth = getAuth(app);
+                db = getFirestore(app);
+
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+                currentUser = auth.currentUser;
+                if (!currentUser) return;
+
+                if (syncText) syncText.textContent = 'Database • Tersinkron';
+
+                // Sinkronisasi Real-time Data Portal Kelas (Anggota, Pengumuman, Momen, Jadwal)
+                const portalDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'tkj_portal_state', 'main');
+                onSnapshot(portalDocRef, (snap) => {
+                    if (snap.exists()) {
+                        const parsed = snap.data();
+                        appData = {
+                            classInfo: { ...defaultData.classInfo, ...(parsed.classInfo || {}) },
+                            classPhoto: { ...defaultData.classPhoto, ...(parsed.classPhoto || {}) },
+                            announcements: Array.isArray(parsed.announcements) ? parsed.announcements : cloneDefaultData().announcements,
+                            moments: Array.isArray(parsed.moments) ? parsed.moments : cloneDefaultData().moments,
+                            members: Array.isArray(parsed.members) ? parsed.members : cloneDefaultData().members,
+                            schedules: {
+                                pelajaran: Array.isArray(parsed.schedules?.pelajaran) ? parsed.schedules.pelajaran : cloneDefaultData().schedules.pelajaran,
+                                piket: Array.isArray(parsed.schedules?.piket) ? parsed.schedules.piket : cloneDefaultData().schedules.piket
+                            }
+                        };
+                        renderAll();
+                    } else {
+                        saveToStorage();
+                    }
+                }, (err) => {
+                    console.error('Gagal sinkronisasi portal:', err);
+                });
+
+                // Sinkronisasi Real-time Log Absensi Harian
+                const attColRef = collection(db, 'artifacts', appId, 'public', 'data', 'tkj_public_attendance');
+                onSnapshot(attColRef, (snapshot) => {
+                    const todayKey = getTodayDateKey();
+                    const list = [];
+                    snapshot.forEach((docSnap) => {
+                        const item = docSnap.data();
+                        if (item && item.dateKey === todayKey) {
+                            list.push({ id: docSnap.id, ...item });
+                        }
+                    });
+                    list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                    attendanceStore = { dateKey: todayKey, records: list };
+                    renderMembers();
+                    renderAttendanceLog();
+                }, (err) => {
+                    console.error('Gagal sinkronisasi absensi:', err);
+                });
+            } catch (err) {
+                console.error('Inisialisasi database gagal:', err);
+                if (syncText) syncText.textContent = 'Sesi Lokal';
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            updateThemeToggleUI(document.documentElement.classList.contains('dark'));
+            renderAll();
+            initDatabase();
+        });
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                stopCameraStream();
+                ['logoModal', 'classPhotoModal', 'memberModal', 'scheduleModal', 'lightboxModal', 'confirmModal', 'cameraAttendanceModal', 'momentModal', 'announcementModal'].forEach(closeModal);
+            }
+        });
+
+        // ==========================================
+        // TEMA GELAP / TERANG
+        // ==========================================
+        function toggleTheme() {
+            const isDark = document.documentElement.classList.toggle('dark');
+            try { localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light'); } catch (e) {}
+            updateThemeToggleUI(isDark);
+        }
+
+        function updateThemeToggleUI(isDark) {
+            const icon = document.getElementById('themeIcon');
+            if (!icon) return;
+            icon.className = isDark ? 'fas fa-sun text-amber-400 text-sm' : 'fas fa-moon text-zinc-700 text-sm';
+        }
+
+        // ==========================================
+        // SIMPAN DATA KE DATABASE CLOUD
+        // ==========================================
+        async function saveToStorage() {
+            if (!db || !currentUser) return;
+            try {
+                const portalDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'tkj_portal_state', 'main');
+                await setDoc(portalDocRef, appData);
+            } catch (e) {
+                showToast('Gagal menyimpan ke database. Gunakan URL gambar agar ukuran ringan.', 'error');
+            }
+        }
+
+        // ==========================================
+        // ABSENSI KAMERA + SIMULASI CAM
+        // ==========================================
+        function getMemberAttendanceRecord(memberId) {
+            return attendanceStore.records.find(r => r.memberId === memberId) || null;
+        }
+
+        function openCameraAttendanceModal(preselectedMemberId = null) {
+            const selectEl = document.getElementById('attendanceMemberSelect');
+            if (!selectEl) return;
+
+            const memberOptions = appData.members.map(m => {
+                const rec = getMemberAttendanceRecord(m.id);
+                const tag = rec ? ` [${rec.status.toUpperCase()}]` : '';
+                return `<option value="${escapeHtml(m.id)}">${escapeHtml(m.name)} (${escapeHtml(m.nis || '-')})${escapeHtml(tag)}</option>`;
+            }).join('');
+
+            selectEl.innerHTML = memberOptions + `<option value="__custom__">+ Input Nama Baru / Tamu...</option>`;
+
+            if (preselectedMemberId && appData.members.some(m => m.id === preselectedMemberId)) {
+                selectEl.value = preselectedMemberId;
+            } else if (appData.members.length === 0) {
+                selectEl.value = '__custom__';
+            }
+
+            onSelectAttendanceMember();
+            document.getElementById('attendanceNoteInput').value = '';
+            document.getElementById('attendanceFallbackFile').value = '';
+            resetSnapshotPreview();
+
+            openModal('cameraAttendanceModal');
+            startCameraStream();
+        }
+
+        function closeCameraAttendanceModal() {
+            stopCameraStream();
+            closeModal('cameraAttendanceModal');
+        }
+
+        function onSelectAttendanceMember() {
+            const val = document.getElementById('attendanceMemberSelect')?.value;
+            const customWrapper = document.getElementById('customNameWrapper');
+            const customNameInput = document.getElementById('attendanceCustomNameInput');
+            const nisInput = document.getElementById('attendanceNisInput');
+
+            if (val === '__custom__') {
+                if (customWrapper) {
+                    customWrapper.classList.remove('hidden');
+                    customWrapper.classList.add('grid');
+                }
+                if (customNameInput) customNameInput.required = true;
+                if (nisInput) nisInput.value = '';
+            } else {
+                if (customWrapper) {
+                    customWrapper.classList.add('hidden');
+                    customWrapper.classList.remove('grid');
+                }
+                if (customNameInput) customNameInput.required = false;
+                const member = appData.members.find(m => m.id === val);
+                if (member && nisInput) {
+                    nisInput.value = member.nis || '';
+                }
+            }
+        }
+
+        function resetSnapshotPreview() {
+            capturedSnapshotDataUrl = '';
+            const img = document.getElementById('attendanceSnapshotPreview');
+            const placeholder = document.getElementById('snapshotPlaceholder');
+            if (img) {
+                img.src = '';
+                img.classList.add('hidden');
+            }
+            if (placeholder) placeholder.classList.remove('hidden');
+        }
+
+        function setSnapshotDataUrl(dataUrl) {
+            capturedSnapshotDataUrl = dataUrl;
+            const img = document.getElementById('attendanceSnapshotPreview');
+            const placeholder = document.getElementById('snapshotPlaceholder');
+            if (img && dataUrl) {
+                img.src = dataUrl;
+                img.classList.remove('hidden');
+            }
+            if (placeholder) placeholder.classList.add('hidden');
+        }
+
+        async function startCameraStream() {
+            const videoEl = document.getElementById('cameraVideoElement');
+            const fallbackOverlay = document.getElementById('cameraFallbackOverlay');
+            const errorMsgEl = document.getElementById('cameraErrorMessage');
+            const statusDot = document.getElementById('cameraStatusDot');
+            const statusText = document.getElementById('cameraStatusText');
+            const captureBtn = document.getElementById('captureSnapshotBtn');
+
+            stopCameraStream();
+            if (captureBtn) captureBtn.disabled = true;
+
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                if (statusDot) statusDot.className = 'w-2 h-2 rounded-full bg-rose-500';
+                if (statusText) statusText.textContent = 'Kamera tidak didukung';
+                if (fallbackOverlay) fallbackOverlay.classList.remove('hidden');
+                return;
+            }
+
+            try {
+                if (statusDot) statusDot.className = 'w-2 h-2 rounded-full bg-amber-400 animate-ping';
+                if (statusText) statusText.textContent = 'Menghubungkan webcam...';
+                if (fallbackOverlay) fallbackOverlay.classList.add('hidden');
+
+                const stream = await navigator.mediaDevices.getUserMedia({
+                    video: { facingMode: 'user', width: { ideal: 480 }, height: { ideal: 360 } },
+                    audio: false
+                });
+
+                cameraStream = stream;
+                if (videoEl) {
+                    videoEl.srcObject = stream;
+                    await videoEl.play().catch(() => {});
+                }
+
+                if (captureBtn) captureBtn.disabled = false;
+                if (statusDot) statusDot.className = 'w-2 h-2 rounded-full bg-emerald-400';
+                if (statusText) statusText.textContent = 'Webcam aktif';
+            } catch (err) {
+                if (captureBtn) captureBtn.disabled = true;
+                if (statusDot) statusDot.className = 'w-2 h-2 rounded-full bg-amber-500';
+                if (statusText) statusText.textContent = 'Webcam diblokir / tidak ada';
+                if (errorMsgEl) {
+                    errorMsgEl.textContent = 'Akses webcam diblokir browser/preview. Klik tombol "Simulasi Cam" atau unggah foto bukti di bawah.';
+                }
+                if (fallbackOverlay) fallbackOverlay.classList.remove('hidden');
+            }
+        }
+
+        function stopCameraStream() {
+            if (cameraStream && Array.isArray(cameraStream.getTracks)) {
+                cameraStream.getTracks().forEach(t => t.stop());
+            }
+            cameraStream = null;
+            const videoEl = document.getElementById('cameraVideoElement');
+            if (videoEl) videoEl.srcObject = null;
+            const captureBtn = document.getElementById('captureSnapshotBtn');
+            if (captureBtn) captureBtn.disabled = true;
+        }
+
+        function captureCameraSnapshot() {
+            const videoEl = document.getElementById('cameraVideoElement');
+            const canvas = document.getElementById('attendanceCanvas');
+            if (!videoEl || !cameraStream || videoEl.readyState < 2) {
+                showToast('Webcam belum aktif. Gunakan "Simulasi Cam" atau unggah foto.', 'info');
+                return;
+            }
+
+            const w = 360;
+            const ratio = videoEl.videoHeight && videoEl.videoWidth ? (videoEl.videoHeight / videoEl.videoWidth) : 0.75;
+            const h = Math.round(w * ratio);
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.save();
+            ctx.scale(-1, 1);
+            ctx.drawImage(videoEl, -w, 0, w, h);
+            ctx.restore();
+
+            setSnapshotDataUrl(canvas.toDataURL('image/jpeg', 0.65));
+            showToast('Foto bukti berhasil diambil!', 'success');
+        }
+
+        function generateSimulatedSnapshot() {
+            const selectVal = document.getElementById('attendanceMemberSelect')?.value;
+            const member = appData.members.find(m => m.id === selectVal);
+            const displayName = selectVal === '__custom__'
+                ? (document.getElementById('attendanceCustomNameInput')?.value.trim() || 'Peserta Publik')
+                : (member ? member.name : 'Siswa TKJ');
+            const nisVal = document.getElementById('attendanceNisInput')?.value.trim() || (member?.nis || '-');
+
+            const canvas = document.getElementById('attendanceCanvas');
+            canvas.width = 400;
+            canvas.height = 250;
+            const ctx = canvas.getContext('2d');
+
+            ctx.fillStyle = '#09090b';
+            ctx.fillRect(0, 0, 400, 250);
+            ctx.strokeStyle = '#0284c7';
+            ctx.lineWidth = 3;
+            ctx.strokeRect(12, 12, 376, 226);
+
+            ctx.fillStyle = '#38bdf8';
+            ctx.font = 'bold 12px monospace';
+            ctx.fillText('PUBLIC CAM VERIFIED • ' + appData.classInfo.name, 24, 38);
+
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 18px sans-serif';
+            ctx.fillText(displayName, 24, 112);
+
+            ctx.fillStyle = '#a1a1aa';
+            ctx.font = '12px monospace';
+            ctx.fillText(`NIS/ID: ${nisVal} | IP: ${member?.ip || '192.168.10.x'}`, 24, 140);
+            ctx.fillText(`WAKTU: ${new Date().toLocaleTimeString('id-ID')}`, 24, 162);
+
+            ctx.fillStyle = '#10b981';
+            ctx.font = 'bold 11px monospace';
+            ctx.fillText('[OK] STATUS: TERCATAT PUBLIK', 24, 212);
+
+            setSnapshotDataUrl(canvas.toDataURL('image/jpeg', 0.72));
+            showToast('Snapshot simulasi berhasil dibuat!', 'success');
+        }
+
+        function handleAttendanceFallbackUpload(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.getElementById('attendanceCanvas');
+                    const maxDim = 360;
+                    let w = img.width, h = img.height;
+                    if (w > h && w > maxDim) { h = Math.round((h * maxDim) / w); w = maxDim; }
+                    else if (h > maxDim) { w = Math.round((w * maxDim) / h); h = maxDim; }
+                    canvas.width = w;
+                    canvas.height = h;
+                    canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+                    setSnapshotDataUrl(canvas.toDataURL('image/jpeg', 0.65));
+                    showToast('Foto bukti berhasil diunggah.', 'success');
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        async function submitCameraAttendance(e) {
+            e.preventDefault();
+            const memberId = document.getElementById('attendanceMemberSelect')?.value;
+            const member = appData.members.find(m => m.id === memberId);
+            if (!member) return;
+
+            const nis = (document.getElementById('attendanceNisInput')?.value || '').trim() || (member.nis || '-');
+            const status = document.getElementById('attendanceStatusSelect')?.value || 'hadir';
+            const note = (document.getElementById('attendanceNoteInput')?.value || '').trim();
+
+            if (!capturedSnapshotDataUrl && cameraStream) {
+                captureCameraSnapshot();
+            }
+
+            const snapshotToSave = capturedSnapshotDataUrl || member.photo || '';
+            const timestamp = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+            const todayKey = getTodayDateKey();
+            const docId = `att_${todayKey}_${member.id}`;
+
+            if (!member.nis && nis !== '-') {
+                member.nis = nis;
+                saveToStorage();
+            }
+
+            const record = {
+                id: docId,
+                dateKey: todayKey,
+                memberId: member.id,
+                name: member.name,
+                role: member.role,
+                nis,
+                ip: member.ip || '192.168.10.x',
+                status,
+                note: note || (status === 'hadir' ? 'Hadir di kelas' : status.toUpperCase()),
+                timestamp,
+                snapshot: snapshotToSave,
+                createdAt: Date.now()
+            };
+
+            const existingIdx = attendanceStore.records.findIndex(r => r.memberId === member.id);
+            if (existingIdx !== -1) attendanceStore.records[existingIdx] = record;
+            else attendanceStore.records.unshift(record);
+
+            attendanceStore.dateKey = todayKey;
+            renderMembers();
+            renderAttendanceLog();
+            closeCameraAttendanceModal();
+
+            if (db && currentUser) {
+                try {
+                    const attDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'tkj_public_attendance', docId);
+                    await setDoc(attDocRef, record);
+                    showToast(`Absensi ${member.name} (${status.toUpperCase()}) tersimpan di database!`, 'success');
+                } catch (err) {
+                    console.error('Gagal kirim absensi ke database:', err);
+                    showToast('Absensi tercatat di layar, namun gagal tersinkron ke database.', 'error');
+                }
+            } else {
+                showToast(`Absensi ${member.name} (${status.toUpperCase()}) tersimpan!`, 'success');
+            }
+        }
+
+        function setAttendanceFilter(val) {
+            attendanceFilter = val;
+            document.querySelectorAll('.att-filter-btn').forEach(btn => {
+                btn.classList.remove('bg-white', 'dark:bg-zinc-700', 'text-zinc-900', 'dark:text-white', 'shadow-sm');
+                btn.classList.add('text-zinc-500', 'dark:text-zinc-400');
+            });
+            const active = document.getElementById(`att-filter-${val}`);
+            if (active) {
+                active.classList.add('bg-white', 'dark:bg-zinc-700', 'text-zinc-900', 'dark:text-white', 'shadow-sm');
+                active.classList.remove('text-zinc-500', 'dark:text-zinc-400');
+            }
+            renderAttendanceLog();
+        }
+
+        async function deleteAttendanceRecord(id) {
+            attendanceStore.records = attendanceStore.records.filter(r => r.id !== id);
+            renderMembers();
+            renderAttendanceLog();
+
+            if (db && currentUser) {
+                try {
+                    await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'tkj_public_attendance', id));
+                } catch (e) {
+                    console.error('Gagal hapus log dari database:', e);
+                }
+            }
+            showToast('Log absensi dihapus.', 'info');
+        }
+
+        function exportAttendanceCSV() {
+            if (!attendanceStore.records.length) {
+                showToast('Belum ada data absensi hari ini.', 'error');
+                return;
+            }
+            const headers = ['Tanggal', 'Waktu', 'Nama', 'NIS', 'IP', 'Status', 'Catatan'];
+            const rows = attendanceStore.records.map(r => [
+                attendanceStore.dateKey, r.timestamp, r.name, r.nis, r.ip, r.status.toUpperCase(), r.note || '-'
+            ]);
+            const csv = [headers, ...rows].map(row => row.map(c => `"${String(c ?? '').replace(/"/g, '""')}"`).join(',')).join('\n');
+            const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `absensi-${attendanceStore.dateKey}.csv`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast('File CSV berhasil diunduh.', 'success');
+        }
+
+        // ==========================================
+        // RENDER SEMUA KOMPONEN
+        // ==========================================
+        function renderAll() {
+            renderHeaderAndHero();
+            renderAnnouncements();
+            renderMembers();
+            renderMoments();
+            renderAttendanceLog();
+            renderSchedules();
+        }
+
+        function renderHeaderAndHero() {
+            const { classInfo, classPhoto } = appData;
+            document.getElementById('headerClassName').textContent = classInfo.name;
+            document.getElementById('headerSubnetBadge').textContent = classInfo.subnet || '192.168.10.0/24';
+            document.getElementById('headerClassSlogan').textContent = classInfo.slogan;
+            document.getElementById('heroTitle').textContent = classInfo.name;
+            document.getElementById('heroSubtitle').textContent = classInfo.heroSubtitle;
+            document.getElementById('footerClassName').textContent = `${classInfo.name} — ${classInfo.slogan}`;
+            document.title = `${classInfo.name} — Portal & Direktori Kelas`;
+
+            const slug = classInfo.name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+            document.getElementById('terminalPathText').textContent = `arsip/${slug}/foto-satu-kelas.jpg`;
+
+            const logoContainer = document.getElementById('classLogoContainer');
+            if (classInfo.logoType === 'image' && classInfo.logoImage) {
+                logoContainer.innerHTML = `<img src="${escapeHtml(classInfo.logoImage)}" onerror="this.onerror=null; this.src='https://placehold.co/100x100/18181b/38bdf8?text=TKJ';" alt="Logo" class="w-full h-full object-cover">`;
+            } else if (classInfo.logoIcon === 'INITIAL') {
+                const initials = classInfo.name.replace(/\s+/g, '').substring(0, 4).toUpperCase();
+                logoContainer.innerHTML = `<span class="font-mono font-bold text-xs">${escapeHtml(initials)}</span>`;
+            } else {
+                logoContainer.innerHTML = `<i class="fas ${escapeHtml(classInfo.logoIcon || 'fa-network-wired')} text-base sm:text-lg"></i>`;
+            }
+
+            document.getElementById('classPhotoImg').src = classPhoto.url;
+            document.getElementById('classPhotoCaption').textContent = classPhoto.caption;
+        }
+
+        function renderAnnouncements() {
+            const listEl = document.getElementById('announcementsList');
+            if (!listEl) return;
+
+            if (!appData.announcements.length) {
+                listEl.innerHTML = `<p class="text-xs text-zinc-400 py-4 text-center">Belum ada pengumuman kelas.</p>`;
+                return;
+            }
+
+            listEl.innerHTML = appData.announcements.map(item => `
+                <div class="flex items-start justify-between gap-2.5 p-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200/70 dark:border-zinc-800 group">
+                    <button type="button" onclick="toggleAnnouncementDone('${escapeHtml(item.id)}')" class="mt-0.5 w-4 h-4 rounded border ${item.done ? 'bg-emerald-500 border-emerald-500 text-white' : 'border-zinc-400 dark:border-zinc-600'} flex items-center justify-center shrink-0 text-[10px]">
+                        ${item.done ? '<i class="fas fa-check"></i>' : ''}
+                    </button>
+                    <div class="flex-1 min-w-0">
+                        <p class="text-xs font-medium ${item.done ? 'line-through text-zinc-400' : 'text-zinc-800 dark:text-zinc-200'} leading-snug">${escapeHtml(item.text)}</p>
+                        <span class="font-mono text-[10px] text-zinc-400">${escapeHtml(item.meta || '')}</span>
+                    </div>
+                    <button type="button" onclick="deleteAnnouncement('${escapeHtml(item.id)}')" title="Hapus info" class="opacity-0 group-hover:opacity-100 text-zinc-400 hover:text-rose-500 text-xs transition-opacity">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function renderMembers() {
+            const grid = document.getElementById('membersGrid');
+            const emptyState = document.getElementById('emptyState');
+            const searchQuery = (document.getElementById('searchInput')?.value || '').toLowerCase().trim();
+
+            document.getElementById('statTotalMembers').textContent = appData.members.length;
+            document.getElementById('statCoreTeam').textContent = appData.members.filter(m => m.category === 'wali' || m.category === 'pengurus').length;
+            document.getElementById('statPresentToday').textContent = attendanceStore.records.filter(r => r.status === 'hadir').length;
+
+            const filtered = appData.members.filter(m => {
+                const matchCat = currentFilter === 'all' || m.category === currentFilter;
+                const matchText =
+                    (m.name || '').toLowerCase().includes(searchQuery) ||
+                    (m.role || '').toLowerCase().includes(searchQuery) ||
+                    (m.ip || '').toLowerCase().includes(searchQuery) ||
+                    (m.quote || '').toLowerCase().includes(searchQuery);
+                return matchCat && matchText;
+            });
+
+            if (!filtered.length) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            grid.innerHTML = filtered.map(member => {
+                const attRec = getMemberAttendanceRecord(member.id);
+                let attBadge = `<span class="font-mono text-[10px] px-2 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800 text-zinc-500">Belum Absen</span>`;
+                if (attRec) {
+                    if (attRec.status === 'hadir') attBadge = `<span class="font-mono text-[10px] px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-semibold">Hadir • ${escapeHtml(attRec.timestamp)}</span>`;
+                    else if (attRec.status === 'izin') attBadge = `<span class="font-mono text-[10px] px-2 py-0.5 rounded bg-amber-500/15 text-amber-600 dark:text-amber-400 font-semibold">Izin</span>`;
+                    else attBadge = `<span class="font-mono text-[10px] px-2 py-0.5 rounded bg-rose-500/15 text-rose-600 dark:text-rose-400 font-semibold">Sakit</span>`;
+                }
+
+                const igClean = member.ig ? member.ig.replace(/^@+/, '').trim() : '';
+                const safeId = escapeHtml(member.id);
+
+                return `
+                <article class="bg-white dark:bg-zinc-900 rounded-2xl border border-zinc-200 dark:border-zinc-800 hover:border-zinc-300 dark:hover:border-zinc-700 overflow-hidden flex flex-col group relative shadow-sm transition-all">
+                    ${isEditMode ? `
+                    <div class="absolute top-2.5 right-2.5 z-20 flex gap-1 bg-white/95 dark:bg-zinc-900/95 p-1 rounded-xl border border-zinc-200 dark:border-zinc-700 shadow">
+                        <button type="button" onclick="openMemberModal('${safeId}')" class="w-7 h-7 rounded-lg hover:bg-sky-500/15 text-sky-600 dark:text-sky-400 flex items-center justify-center"><i class="fas fa-pen text-xs"></i></button>
+                        <button type="button" onclick="confirmDeleteMember('${safeId}')" class="w-7 h-7 rounded-lg hover:bg-rose-500/15 text-rose-600 dark:text-rose-400 flex items-center justify-center"><i class="fas fa-trash text-xs"></i></button>
+                    </div>
+                    ` : ''}
+
+                    <div onclick="openMemberLightbox('${safeId}')" class="relative aspect-square bg-zinc-100 dark:bg-zinc-950 overflow-hidden cursor-zoom-in">
+                        <img src="${escapeHtml(member.photo)}" onerror="this.onerror=null; this.src='https://placehold.co/400x400/18181b/38bdf8?text=SISWA';" alt="${escapeHtml(member.name)}" loading="lazy" class="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-105">
+                        <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded bg-black/70 text-zinc-200 font-mono text-[10px]">${escapeHtml(member.ip || '192.168.10.x')}</span>
+                    </div>
+
+                    <div class="p-4 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex flex-wrap items-center justify-between gap-1 mb-1.5">
+                                <span class="text-[11px] font-semibold text-sky-600 dark:text-sky-400">${escapeHtml(member.role)}</span>
+                                ${attBadge}
+                            </div>
+                            <h3 class="font-bold text-base text-zinc-900 dark:text-white leading-snug">${escapeHtml(member.name)}</h3>
+                            <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-1.5 line-clamp-2">"${escapeHtml(member.quote || '')}"</p>
+                        </div>
+
+                        <div class="pt-3 mt-3 border-t border-zinc-100 dark:border-zinc-800 flex items-center justify-between">
+                            <button type="button" onclick="openCameraAttendanceModal('${safeId}')" class="inline-flex items-center gap-1.5 text-xs font-semibold text-zinc-700 dark:text-zinc-300 hover:text-sky-600 dark:hover:text-sky-400">
+                                <i class="fas fa-camera text-[11px]"></i> Absen
+                            </button>
+                            <div class="flex items-center gap-3">
+                                ${igClean ? `<a href="https://instagram.com/${encodeURIComponent(igClean)}" target="_blank" rel="noopener noreferrer" class="text-zinc-400 hover:text-pink-500 text-sm"><i class="fab fa-instagram"></i></a>` : ''}
+                                <button type="button" onclick="openMemberLightbox('${safeId}')" class="text-xs font-semibold text-sky-600 dark:text-sky-400 hover:underline">Detail</button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+                `;
+            }).join('');
+        }
+
+        function renderMoments() {
+            const grid = document.getElementById('momentsGrid');
+            if (!grid) return;
+
+            grid.innerHTML = appData.moments.map(mom => {
+                const safeId = escapeHtml(mom.id);
+                return `
+                <article class="bg-white dark:bg-zinc-900 rounded-2xl border border-zinc-200 dark:border-zinc-800 overflow-hidden group relative shadow-sm">
+                    ${isEditMode ? `
+                    <button type="button" onclick="deleteMoment('${safeId}')" title="Hapus Dokumentasi" class="absolute top-2.5 right-2.5 z-20 w-8 h-8 rounded-xl bg-black/75 text-rose-400 hover:bg-rose-600 hover:text-white flex items-center justify-center">
+                        <i class="fas fa-trash text-xs"></i>
+                    </button>
+                    ` : ''}
+                    <div onclick="openLightbox('${escapeHtml(mom.photo)}', '${escapeHtml(mom.tag)}', '${escapeHtml(mom.title)}', 'Dokumentasi Kelas')" class="aspect-[16/10] bg-zinc-950 overflow-hidden cursor-zoom-in">
+                        <img src="${escapeHtml(mom.photo)}" onerror="this.onerror=null; this.src='https://placehold.co/800x500/18181b/38bdf8?text=DOKUMENTASI';" alt="${escapeHtml(mom.title)}" loading="lazy" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105">
+                    </div>
+                    <div class="p-4">
+                        <span class="font-mono text-[11px] text-zinc-400">${escapeHtml(mom.tag || 'Dokumentasi')}</span>
+                        <h3 class="font-bold text-sm sm:text-base text-zinc-900 dark:text-white mt-0.5">${escapeHtml(mom.title)}</h3>
+                    </div>
+                </article>
+                `;
+            }).join('');
+        }
+
+        function renderAttendanceLog() {
+            const tbody = document.getElementById('attendanceTableBody');
+            const emptyEl = document.getElementById('attendanceEmptyState');
+            const dateLabel = document.getElementById('attendanceDateLabel');
+            const searchQuery = (document.getElementById('attendanceSearchInput')?.value || '').toLowerCase().trim();
+
+            if (dateLabel) dateLabel.textContent = `Tanggal: ${formatIndonesianDate(attendanceStore.dateKey)}`;
+
+            document.getElementById('absenCountHadir').textContent = attendanceStore.records.filter(r => r.status === 'hadir').length;
+            document.getElementById('absenCountIzin').textContent = attendanceStore.records.filter(r => r.status === 'izin').length;
+            document.getElementById('absenCountSakit').textContent = attendanceStore.records.filter(r => r.status === 'sakit').length;
+            document.getElementById('absenCountBelum').textContent = Math.max(0, appData.members.length - attendanceStore.records.length);
+
+            const filtered = attendanceStore.records.filter(rec => {
+                const matchStatus = attendanceFilter === 'all' || rec.status === attendanceFilter;
+                const matchSearch = (rec.name || '').toLowerCase().includes(searchQuery) || (rec.nis || '').toLowerCase().includes(searchQuery);
+                return matchStatus && matchSearch;
+            });
+
+            if (!filtered.length) {
+                tbody.innerHTML = '';
+                emptyEl.classList.remove('hidden');
+                return;
+            }
+
+            emptyEl.classList.add('hidden');
+            tbody.innerHTML = filtered.map(rec => {
+                let pill = 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400';
+                if (rec.status === 'izin') pill = 'bg-amber-500/15 text-amber-600 dark:text-amber-400';
+                else if (rec.status === 'sakit') pill = 'bg-rose-500/15 text-rose-600 dark:text-rose-400';
+
+                const snapSrc = escapeHtml(rec.snapshot || 'https://placehold.co/120x90/18181b/38bdf8?text=FOTO');
+                return `
+                <tr class="hover:bg-zinc-50 dark:hover:bg-zinc-800/40">
+                    <td class="py-2.5 px-4">
+                        <img src="${snapSrc}" onclick="openLightbox('${snapSrc}', '${escapeHtml(rec.note)}', '${escapeHtml(rec.name)}', 'Bukti Absensi • ${escapeHtml(rec.timestamp)}')" alt="Bukti" class="w-12 h-9 rounded-lg object-cover border border-zinc-200 dark:border-zinc-700 cursor-zoom-in">
+                    </td>
+                    <td class="py-2.5 px-4">
+                        <p class="font-semibold text-zinc-900 dark:text-white">${escapeHtml(rec.name)}</p>
+                        <p class="text-[11px] text-zinc-500">${escapeHtml(rec.note || '-')}</p>
+                    </td>
+                    <td class="py-2.5 px-4 font-mono text-xs text-zinc-600 dark:text-zinc-400">${escapeHtml(rec.nis || '-')}</td>
+                    <td class="py-2.5 px-4 font-mono text-xs text-zinc-600 dark:text-zinc-400">${escapeHtml(rec.ip || '-')}</td>
+                    <td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded font-mono text-[11px] font-bold uppercase ${pill}">${escapeHtml(rec.status)}</span></td>
+                    <td class="py-2.5 px-4 font-mono text-xs text-zinc-500">${escapeHtml(rec.timestamp)}</td>
+                    <td class="py-2.5 px-4 text-right">
+                        <button type="button" onclick="deleteAttendanceRecord('${escapeHtml(rec.id)}')" class="p-1.5 text-zinc-400 hover:text-rose-500"><i class="fas fa-trash text-xs"></i></button>
+                    </td>
+                </tr>
+                `;
+            }).join('');
+        }
+
+        function renderSchedules() {
+            const pelajaranEl = document.getElementById('content-pelajaran');
+            const piketEl = document.getElementById('content-piket');
+
+            pelajaranEl.innerHTML = appData.schedules.pelajaran.map((d, idx) => `
+                <div class="bg-white dark:bg-zinc-900 rounded-2xl p-4 border border-zinc-200 dark:border-zinc-800 flex flex-col justify-between shadow-sm">
+                    <div>
+                        <div class="flex items-center justify-between pb-2.5 mb-2.5 border-b border-zinc-100 dark:border-zinc-800">
+                            <span class="font-bold text-sm text-zinc-900 dark:text-white">${escapeHtml(d.day)}</span>
+                            <span class="font-mono text-[11px] text-zinc-500">${escapeHtml(d.timeRange)}</span>
+                        </div>
+                        <ul class="space-y-2 text-xs">
+                            ${d.items.map(i => `
+                                <li class="flex justify-between gap-2">
+                                    <span class="text-zinc-700 dark:text-zinc-300">${escapeHtml(i.subject)}</span>
+                                    <span class="font-mono text-zinc-400 shrink-0">${escapeHtml(i.time)}</span>
+                                </li>
+                            `).join('')}
+                        </ul>
+                    </div>
+                    ${isEditMode ? `<button type="button" onclick="openScheduleModal('pelajaran', ${idx})" class="mt-3 w-full py-1.5 rounded-lg bg-zinc-100 dark:bg-zinc-800 hover:bg-sky-600 hover:text-white text-xs font-semibold transition-colors">Edit ${escapeHtml(d.day)}</button>` : ''}
+                </div>
+            `).join('');
+
+            piketEl.innerHTML = appData.schedules.piket.map((d, idx) => `
+                <div class="bg-white dark:bg-zinc-900 rounded-2xl p-4 border border-zinc-200 dark:border-zinc-800 flex flex-col justify-between shadow-sm">
+                    <div>
+                        <div class="flex items-center justify-between pb-2.5 mb-2.5 border-b border-zinc-100 dark:border-zinc-800">
+                            <span class="font-bold text-sm text-zinc-900 dark:text-white">${escapeHtml(d.day)}</span>
+                            <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400">${escapeHtml(d.code)}</span>
+                        </div>
+                        <ul class="space-y-1.5 text-xs text-zinc-600 dark:text-zinc-300">
+                            ${d.members.map(m => `<li>• ${escapeHtml(m)}</li>`).join('')}
+                        </ul>
+                    </div>
+                    ${isEditMode ? `<button type="button" onclick="openScheduleModal('piket', ${idx})" class="mt-3 w-full py-1.5 rounded-lg bg-zinc-100 dark:bg-zinc-800 hover:bg-sky-600 hover:text-white text-xs font-semibold transition-colors">Edit ${escapeHtml(d.day)}</button>` : ''}
+                </div>
+            `).join('');
+        }
+
+        // ==========================================
+        // INTERAKSI & KONTROL MODAL
+        // ==========================================
+        function toggleEditMode() {
+            isEditMode = !isEditMode;
+            const btn = document.getElementById('toggleEditBtn');
+            const btnText = document.getElementById('editBtnText');
+            const banner = document.getElementById('editModeBanner');
+            const badges = document.querySelectorAll('.edit-badge');
+
+            if (isEditMode) {
+                btn.classList.add('bg-amber-500', 'text-zinc-950', 'border-amber-500');
+                btnText.textContent = 'Selesai Edit';
+                banner.classList.remove('hidden');
+                badges.forEach(b => b.classList.remove('hidden'));
+            } else {
+                btn.classList.remove('bg-amber-500', 'text-zinc-950', 'border-amber-500');
+                btnText.textContent = 'Mode Edit';
+                banner.classList.add('hidden');
+                badges.forEach(b => b.classList.add('hidden'));
+            }
+            renderMembers();
+            renderMoments();
+            renderSchedules();
+        }
+
+        function setFilter(category) {
+            currentFilter = category;
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('bg-zinc-900', 'dark:bg-zinc-800', 'text-white');
+                btn.classList.add('text-zinc-600', 'dark:text-zinc-400');
+            });
+            const active = document.getElementById(`filter-${category}`);
+            if (active) {
+                active.classList.add('bg-zinc-900', 'dark:bg-zinc-800', 'text-white');
+                active.classList.remove('text-zinc-600', 'dark:text-zinc-400');
+            }
+            renderMembers();
+        }
+
+        function switchScheduleTab(tab) {
+            const tPel = document.getElementById('tab-pelajaran');
+            const tPik = document.getElementById('tab-piket');
+            const cPel = document.getElementById('content-pelajaran');
+            const cPik = document.getElementById('content-piket');
+
+            if (tab === 'pelajaran') {
+                tPel.classList.add('bg-zinc-900', 'dark:bg-zinc-800', 'text-white');
+                tPel.classList.remove('text-zinc-600', 'dark:text-zinc-400');
+                tPik.classList.remove('bg-zinc-900', 'dark:bg-zinc-800', 'text-white');
+                tPik.classList.add('text-zinc-600', 'dark:text-zinc-400');
+                cPel.classList.remove('hidden'); cPel.classList.add('grid');
+                cPik.classList.add('hidden'); cPik.classList.remove('grid');
+            } else {
+                tPik.classList.add('bg-zinc-900', 'dark:bg-zinc-800', 'text-white');
+                tPik.classList.remove('text-zinc-600', 'dark:text-zinc-400');
+                tPel.classList.remove('bg-zinc-900', 'dark:bg-zinc-800', 'text-white');
+                tPel.classList.add('text-zinc-600', 'dark:text-zinc-400');
+                cPik.classList.remove('hidden'); cPik.classList.add('grid');
+                cPel.classList.add('hidden'); cPel.classList.remove('grid');
+            }
+        }
+
+        function handleUrlInput(urlValue, previewId) {
+            const trimmed = (urlValue || '').trim();
+            uploadedImageTemp[previewId] = trimmed;
+            const el = document.getElementById(previewId);
+            if (el && trimmed) el.src = trimmed;
+        }
+
+        function handleImageUpload(event, previewId, urlInputId = null) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement('canvas');
+                    const maxDim = previewId === 'classPhotoPreview' ? 1200 : 600;
+                    let w = img.width, h = img.height;
+                    if (w > h && w > maxDim) { h = Math.round((h * maxDim) / w); w = maxDim; }
+                    else if (h > maxDim) { w = Math.round((w * maxDim) / h); h = maxDim; }
+                    canvas.width = w;
+                    canvas.height = h;
+                    canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+                    const dataUrl = canvas.toDataURL('image/jpeg', 0.82);
+                    uploadedImageTemp[previewId] = dataUrl;
+                    const el = document.getElementById(previewId);
+                    if (el) el.src = dataUrl;
+                    if (urlInputId) {
+                        const u = document.getElementById(urlInputId);
+                        if (u) u.value = '';
+                    }
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function openModal(id) {
+            const m = document.getElementById(id);
+            if (m) { m.classList.remove('hidden'); m.classList.add('flex'); }
+        }
+
+        function closeModal(id) {
+            const m = document.getElementById(id);
+            if (m) { m.classList.add('hidden'); m.classList.remove('flex'); }
+        }
+
+        // Logo Modal
+        function openLogoModal() {
+            const { classInfo } = appData;
+            document.getElementById('inputClassName').value = classInfo.name;
+            document.getElementById('inputClassSubnet').value = classInfo.subnet || '192.168.10.0/24';
+            document.getElementById('inputClassSlogan').value = classInfo.slogan;
+            document.getElementById('inputHeroSubtitle').value = classInfo.heroSubtitle;
+            document.getElementById('logoFileInput').value = '';
+            tempLogoType = classInfo.logoType || 'icon';
+            tempLogoIcon = classInfo.logoIcon || 'fa-network-wired';
+            uploadedImageTemp['logoPreviewImg'] = classInfo.logoImage || '';
+
+            const urlInput = document.getElementById('logoUrlInput');
+            const prevImg = document.getElementById('logoPreviewImg');
+            if (classInfo.logoImage) {
+                urlInput.value = classInfo.logoImage.startsWith('data:') ? '' : classInfo.logoImage;
+                prevImg.src = classInfo.logoImage;
+            } else {
+                urlInput.value = '';
+                prevImg.src = 'https://placehold.co/100x100/18181b/38bdf8?text=TKJ';
+            }
+            setLogoType(tempLogoType);
+            selectPresetIcon(tempLogoIcon);
+            openModal('logoModal');
+        }
+
+        function setLogoType(type) {
+            tempLogoType = type;
+            const bIcon = document.getElementById('btnLogoIcon');
+            const bImg = document.getElementById('btnLogoImage');
+            const oIcon = document.getElementById('logoIconOptions');
+            const oImg = document.getElementById('logoImageOptions');
+            if (type === 'icon') {
+                bIcon.classList.add('bg-sky-500/10', 'border-sky-500', 'text-sky-600', 'dark:text-sky-400');
+                bImg.classList.remove('bg-sky-500/10', 'border-sky-500', 'text-sky-600', 'dark:text-sky-400');
+                oIcon.classList.remove('hidden'); oImg.classList.add('hidden');
+            } else {
+                bImg.classList.add('bg-sky-500/10', 'border-sky-500', 'text-sky-600', 'dark:text-sky-400');
+                bIcon.classList.remove('bg-sky-500/10', 'border-sky-500', 'text-sky-600', 'dark:text-sky-400');
+                oImg.classList.remove('hidden'); oIcon.classList.add('hidden');
+            }
+        }
+
+        function selectPresetIcon(iconName) {
+            tempLogoIcon = iconName;
+            document.querySelectorAll('.preset-icon-btn').forEach(btn => {
+                btn.classList.remove('bg-sky-600', 'text-white', 'border-sky-600');
+                if (btn.getAttribute('data-icon') === iconName) {
+                    btn.classList.add('bg-sky-600', 'text-white', 'border-sky-600');
+                }
+            });
+        }
+
+        function saveClassIdentity(e) {
+            e.preventDefault();
+            appData.classInfo.name = document.getElementById('inputClassName').value.trim();
+            appData.classInfo.subnet = document.getElementById('inputClassSubnet').value.trim();
+            appData.classInfo.slogan = document.getElementById('inputClassSlogan').value.trim();
+            appData.classInfo.heroSubtitle = document.getElementById('inputHeroSubtitle').value.trim();
+            appData.classInfo.logoType = tempLogoType;
+            appData.classInfo.logoIcon = tempLogoIcon;
+            if (tempLogoType === 'image') {
+                const urlVal = document.getElementById('logoUrlInput').value.trim();
+                appData.classInfo.logoImage = urlVal || uploadedImageTemp['logoPreviewImg'] || '';
+            }
+            saveToStorage();
+            renderHeaderAndHero();
+            closeModal('logoModal');
+            showToast('Identitas & logo kelas disimpan.', 'success');
+        }
+
+        // Class Photo Modal
+        function openClassPhotoModal() {
+            uploadedImageTemp['classPhotoPreview'] = appData.classPhoto.url;
+            document.getElementById('classPhotoPreview').src = appData.classPhoto.url;
+            document.getElementById('inputClassPhotoUrl').value = appData.classPhoto.url.startsWith('data:') ? '' : appData.classPhoto.url;
+            document.getElementById('inputClassPhotoCaption').value = appData.classPhoto.caption;
+            openModal('classPhotoModal');
+        }
+
+        function saveClassPhoto(e) {
+            e.preventDefault();
+            const urlVal = document.getElementById('inputClassPhotoUrl').value.trim();
+            appData.classPhoto.url = urlVal || uploadedImageTemp['classPhotoPreview'] || appData.classPhoto.url;
+            appData.classPhoto.caption = document.getElementById('inputClassPhotoCaption').value.trim();
+            saveToStorage();
+            renderHeaderAndHero();
+            closeModal('classPhotoModal');
+            showToast('Foto satu kelas diperbarui.', 'success');
+        }
+
+        // Member Modal
+        function openMemberModal(memberId = null) {
+            document.getElementById('memberForm').reset();
+            uploadedImageTemp['memberPhotoPreview'] = null;
+            if (memberId) {
+                const m = appData.members.find(x => x.id === memberId);
+                if (!m) return;
+                document.getElementById('memberModalTitle').textContent = 'Edit Data Anggota';
+                document.getElementById('memberId').value = m.id;
+                document.getElementById('memberName').value = m.name;
+                document.getElementById('memberRole').value = m.role;
+                document.getElementById('memberCategory').value = m.category || 'anggota';
+                document.getElementById('memberNis').value = m.nis || '';
+                document.getElementById('memberIp').value = m.ip || '';
+                document.getElementById('memberIg').value = m.ig || '';
+                document.getElementById('memberQuote').value = m.quote || '';
+                document.getElementById('memberPhotoUrl').value = (m.photo && !m.photo.startsWith('data:')) ? m.photo : '';
+                document.getElementById('memberPhotoPreview').src = m.photo;
+                uploadedImageTemp['memberPhotoPreview'] = m.photo;
+            } else {
+                document.getElementById('memberModalTitle').textContent = 'Tambah Anggota Kelas';
+                document.getElementById('memberId').value = '';
+                document.getElementById('memberCategory').value = 'anggota';
+                document.getElementById('memberIp').value = `192.168.10.${appData.members.length + 10}`;
+                document.getElementById('memberPhotoPreview').src = 'https://placehold.co/200x200/18181b/38bdf8?text=FOTO';
+            }
+            openModal('memberModal');
+        }
+
+        function saveMember(e) {
+            e.preventDefault();
+            const id = document.getElementById('memberId').value;
+            const name = document.getElementById('memberName').value.trim();
+            const role = document.getElementById('memberRole').value.trim();
+            const category = document.getElementById('memberCategory').value;
+            const nis = document.getElementById('memberNis').value.trim();
+            const ip = document.getElementById('memberIp').value.trim();
+            const ig = document.getElementById('memberIg').value.replace(/^@+/, '').trim();
+            const quote = document.getElementById('memberQuote').value.trim();
+            const urlVal = document.getElementById('memberPhotoUrl').value.trim();
+            const photo = urlVal || uploadedImageTemp['memberPhotoPreview'] || 'https://placehold.co/400x400/18181b/38bdf8?text=' + encodeURIComponent(name.charAt(0));
+
+            if (id) {
+                const idx = appData.members.findIndex(m => m.id === id);
+                if (idx !== -1) appData.members[idx] = { id, name, role, category, nis, ip, photo, quote, ig };
+                showToast('Data anggota diperbarui.', 'success');
+            } else {
+                appData.members.push({ id: 'm-' + Date.now(), name, role, category, nis, ip, photo, quote, ig });
+                showToast('Anggota baru ditambahkan.', 'success');
+            }
+            saveToStorage();
+            renderMembers();
+            closeModal('memberModal');
+        }
+
+        function confirmDeleteMember(id) {
+            const m = appData.members.find(x => x.id === id);
+            if (!m) return;
+            document.getElementById('confirmTitle').textContent = 'Hapus Anggota?';
+            document.getElementById('confirmMessage').textContent = `Hapus ${m.name} dari daftar anggota kelas?`;
+            document.getElementById('confirmActionBtn').onclick = function() {
+                appData.members = appData.members.filter(x => x.id !== id);
+                saveToStorage();
+                renderMembers();
+                closeModal('confirmModal');
+                showToast('Anggota dihapus.', 'info');
+            };
+            openModal('confirmModal');
+        }
+
+        // Moments (Dokumentasi)
+        function openMomentModal() {
+            document.getElementById('momentTitleInput').value = '';
+            document.getElementById('momentTagInput').value = '';
+            document.getElementById('momentUrlInput').value = '';
+            document.getElementById('momentFileInput').value = '';
+            document.getElementById('momentPreviewImg').src = 'https://placehold.co/600x340/18181b/38bdf8?text=DOKUMENTASI+TKJ';
+            uploadedImageTemp['momentPreviewImg'] = '';
+            openModal('momentModal');
+        }
+
+        function saveMoment(e) {
+            e.preventDefault();
+            const title = document.getElementById('momentTitleInput').value.trim();
+            const tag = document.getElementById('momentTagInput').value.trim() || 'Dokumentasi Kelas';
+            const urlVal = document.getElementById('momentUrlInput').value.trim();
+            const photo = urlVal || uploadedImageTemp['momentPreviewImg'] || 'https://placehold.co/800x500/18181b/38bdf8?text=DOKUMENTASI';
+
+            appData.moments.unshift({ id: 'mom-' + Date.now(), title, tag, photo });
+            saveToStorage();
+            renderMoments();
+            closeModal('momentModal');
+            showToast('Foto dokumentasi ditambahkan.', 'success');
+        }
+
+        function deleteMoment(id) {
+            appData.moments = appData.moments.filter(m => m.id !== id);
+            saveToStorage();
+            renderMoments();
+            showToast('Dokumentasi dihapus.', 'info');
+        }
+
+        // Announcements (Papan Info)
+        function openAnnouncementModal() {
+            document.getElementById('announcementTextInput').value = '';
+            document.getElementById('announcementMetaInput').value = '';
+            openModal('announcementModal');
+        }
+
+        function saveAnnouncement(e) {
+            e.preventDefault();
+            const text = document.getElementById('announcementTextInput').value.trim();
+            const meta = document.getElementById('announcementMetaInput').value.trim() || 'Info Kelas';
+            appData.announcements.unshift({ id: 'ann-' + Date.now(), text, meta, done: false });
+            saveToStorage();
+            renderAnnouncements();
+            closeModal('announcementModal');
+            showToast('Info kelas ditambahkan.', 'success');
+        }
+
+        function toggleAnnouncementDone(id) {
+            const item = appData.announcements.find(a => a.id === id);
+            if (item) {
+                item.done = !item.done;
+                saveToStorage();
+                renderAnnouncements();
+            }
+        }
+
+        function deleteAnnouncement(id) {
+            appData.announcements = appData.announcements.filter(a => a.id !== id);
+            saveToStorage();
+            renderAnnouncements();
+        }
+
+        // Schedule Modal
+        function openScheduleModal(type, idx) {
+            document.getElementById('scheduleEditType').value = type;
+            document.getElementById('scheduleEditIndex').value = idx;
+            const timeWrap = document.getElementById('scheduleTimeFieldWrapper');
+            const label = document.getElementById('scheduleItemsLabel');
+            const hint = document.getElementById('scheduleItemsHint');
+            const textarea = document.getElementById('scheduleItemsTextarea');
+
+            if (type === 'pelajaran') {
+                const d = appData.schedules.pelajaran[idx];
+                document.getElementById('scheduleModalTitle').textContent = `Edit Jadwal ${d.day}`;
+                timeWrap.classList.remove('hidden');
+                document.getElementById('scheduleTimeInput').value = d.timeRange;
+                label.textContent = 'Mata Pelajaran | Jam';
+                hint.textContent = 'Pisahkan nama mapel dan jam dengan tanda "|"';
+                textarea.value = d.items.map(i => `${i.subject} | ${i.time}`).join('\n');
+            } else {
+                const d = appData.schedules.piket[idx];
+                document.getElementById('scheduleModalTitle').textContent = `Edit Piket ${d.day}`;
+                timeWrap.classList.add('hidden');
+                label.textContent = 'Daftar Petugas Piket';
+                hint.textContent = 'Satu nama/tugas per baris';
+                textarea.value = d.members.join('\n');
+            }
+            openModal('scheduleModal');
+        }
+
+        function saveScheduleDay(e) {
+            e.preventDefault();
+            const type = document.getElementById('scheduleEditType').value;
+            const idx = parseInt(document.getElementById('scheduleEditIndex').value, 10);
+            const lines = document.getElementById('scheduleItemsTextarea').value.split('\n').map(l => l.trim()).filter(Boolean);
+            if (!lines.length) return;
+
+            if (type === 'pelajaran') {
+                appData.schedules.pelajaran[idx].timeRange = document.getElementById('scheduleTimeInput').value.trim();
+                appData.schedules.pelajaran[idx].items = lines.map(l => {
+                    const [sub, tm] = l.split('|');
+                    return { subject: (sub || '').trim(), time: (tm || '-').trim() };
+                });
+            } else {
+                appData.schedules.piket[idx].members = lines;
+            }
+            saveToStorage();
+            renderSchedules();
+            closeModal('scheduleModal');
+            showToast('Jadwal diperbarui.', 'success');
+        }
+
+        // Lightbox
+        function openClassPhotoLightbox() {
+            openLightbox(appData.classPhoto.url, appData.classPhoto.caption, appData.classInfo.name, 'Foto Satu Kelas', appData.classInfo.subnet);
+        }
+
+        function openMemberLightbox(id) {
+            const m = appData.members.find(x => x.id === id);
+            if (!m) return;
+            openLightbox(m.photo, m.quote, m.name, m.role, m.ip, m.ig || '');
+        }
+
+        function openLightbox(src, desc, title, badge = 'Foto', ip = '', ig = '') {
+            document.getElementById('lightboxImg').src = src;
+            document.getElementById('lightboxTitle').textContent = title;
+            document.getElementById('lightboxDesc').textContent = desc || '';
+            document.getElementById('lightboxBadge').textContent = badge;
+            const ipEl = document.getElementById('lightboxIpBadge');
+            if (ip) { ipEl.textContent = ip; ipEl.classList.remove('hidden'); }
+            else ipEl.classList.add('hidden');
+
+            const igClean = (ig || '').replace(/^@+/, '').trim();
+            const igLink = document.getElementById('lightboxIgLink');
+            if (igClean) {
+                igLink.href = `https://instagram.com/${encodeURIComponent(igClean)}`;
+                document.getElementById('lightboxIgText').textContent = `@${igClean}`;
+                igLink.classList.remove('hidden'); igLink.classList.add('inline-flex');
+            } else {
+                igLink.classList.add('hidden'); igLink.classList.remove('inline-flex');
+            }
+            openModal('lightboxModal');
+        }
+
+        function openResetModal() {
+            document.getElementById('confirmTitle').textContent = 'Reset Semua Data?';
+            document.getElementById('confirmMessage').textContent = 'Kembalikan seluruh data foto, anggota, jadwal, dan absensi hari ini di database ke pengaturan awal?';
+            document.getElementById('confirmActionBtn').onclick = async function() {
+                const recordsToDelete = [...attendanceStore.records];
+                appData = cloneDefaultData();
+                attendanceStore = { dateKey: getTodayDateKey(), records: [] };
+                renderAll();
+                closeModal('confirmModal');
+
+                if (db && currentUser) {
+                    try {
+                        await saveToStorage();
+                        for (const rec of recordsToDelete) {
+                            await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'tkj_public_attendance', rec.id));
+                        }
+                    } catch (e) {
+                        console.error('Gagal reset database:', e);
+                    }
+                }
+                showToast('Data database berhasil direset.', 'success');
+            };
+            openModal('confirmModal');
+        }
+
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toastContainer');
+            if (!container) return;
+            const colors = {
+                success: 'bg-emerald-600 text-white',
+                error: 'bg-rose-600 text-white',
+                info: 'bg-zinc-900 text-zinc-100 border border-zinc-700'
+            };
+            const toast = document.createElement('div');
+            toast.className = `${colors[type] || colors.info} px-4 py-2.5 rounded-xl shadow-lg text-xs font-medium animate-fade-up pointer-events-auto`;
+            toast.textContent = message;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transition = 'opacity 0.25s';
+                setTimeout(() => toast.remove(), 250);
+            }, 2800);
+        }
+
+        // Ekspos fungsi ke window agar tombol inline HTML dapat memanggil modul
+        Object.assign(window, {
+            toggleTheme,
+            toggleEditMode,
+            setFilter,
+            switchScheduleTab,
+            handleUrlInput,
+            handleImageUpload,
+            openLogoModal,
+            setLogoType,
+            selectPresetIcon,
+            saveClassIdentity,
+            openClassPhotoModal,
+            saveClassPhoto,
+            openMemberModal,
+            saveMember,
+            confirmDeleteMember,
+            openMomentModal,
+            saveMoment,
+            deleteMoment,
+            openAnnouncementModal,
+            saveAnnouncement,
+            toggleAnnouncementDone,
+            deleteAnnouncement,
+            openScheduleModal,
+            saveScheduleDay,
+            openClassPhotoLightbox,
+            openMemberLightbox,
+            openLightbox,
+            openResetModal,
+            closeModal,
+            openCameraAttendanceModal,
+            closeCameraAttendanceModal,
+            onSelectAttendanceMember,
+            startCameraStream,
+            captureCameraSnapshot,
+            generateSimulatedSnapshot,
+            handleAttendanceFallbackUpload,
+            submitCameraAttendance,
+            setAttendanceFilter,
+            deleteAttendanceRecord,
+            exportAttendanceCSV
+        });
+    </script>
+</body>
+</html>
